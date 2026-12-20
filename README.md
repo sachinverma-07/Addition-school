@@ -1,51 +1,137 @@
 # School Admission Management System
 
-A role-based School Admission Management System built with **React**, **Vite**, **Tailwind CSS**, and **Supabase** (Authentication, PostgreSQL Row-Level Security, Private Storage, and Edge Functions).
+A modern and secure web-based School Admission Management System designed to simplify the student admission process through a centralized digital platform.
 
-## User Roles & Security Model
+## Overview
 
-1. **Administrator (`admin`)**
-   - Email + password login (`/admin/login`). Public signup is completely disabled.
-   - Full management of admission applications (approve, reject, waitlist, review, delete), enrolled students, documents (signed URLs), academic sessions, classes, reports (CSV export), system settings, and security audit logs.
-   - Create Teacher/Employee accounts with unique Employee IDs, disable/reactivate accounts, and reset passwords via the `admin-users` Edge Function.
-2. **Teacher / Employee (`employee`)**
-   - Unique Employee ID + password login (`/employee/login`) via the `employee-login` Edge Function.
-   - Separate staff dashboard (`/employee`) with zero admin controls.
-   - Can submit new student admission forms, view only applications they submitted, upload supporting documents, and track status.
-   - Blocked by Postgres RLS & triggers from approving/rejecting applications, viewing other employees' records, or escalating their own role.
-3. **Public Admission Applicant**
-   - No login required (`/apply` & `/track`).
-   - Guided 5-step admission form with inline validation, document uploads, and unique Application Number generation (`ADM-YYYY-XXXXX`).
-   - Status tracking requires both Application Number and Date of Birth via `public_track_application` RPC, without exposing other applicants' personal information.
+This project provides a digital solution for managing school admissions, student applications, employee activities, and admission status tracking.
 
----
+The platform supports three types of users:
 
-## Setup Instructions
+- **Administrator:** Manages admission applications, students, employees, reports, and system settings.
+- **Teacher / Employee:** Submits admission applications and tracks their submitted records.
+- **Public Applicant:** Fills out admission forms and checks application status without login.
 
-### 1. Install Dependencies
+## Features
+
+### Admin Dashboard
+- Secure administrator login.
+- Manage admission applications.
+- Approve, reject, review, and waitlist applications.
+- Manage student records.
+- Manage employee accounts.
+- Manage academic sessions and classes.
+- View uploaded documents.
+- Generate and export reports.
+- Monitor administrative activities.
+
+### Employee Dashboard
+- Employee ID-based login.
+- Submit student admission applications.
+- View personally submitted applications.
+- Upload supporting documents.
+- Track application status.
+- Separate employee dashboard with restricted permissions.
+
+### Public Admission Portal
+- No-login admission application.
+- Guided multi-step admission form.
+- Form validation.
+- Document uploads.
+- Automatic application number generation.
+- Application status tracking using application number and date of birth.
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React | Frontend |
+| Vite | Development and build |
+| Tailwind CSS | UI styling |
+| Supabase | Backend |
+| PostgreSQL | Database |
+| Supabase Auth | Authentication |
+| Row-Level Security | Data protection |
+| Supabase Storage | Document management |
+| Edge Functions | Server-side operations |
+
+## Security
+
+- Role-based access control.
+- Database-level Row-Level Security.
+- Restricted employee permissions.
+- Private document storage.
+- Protected administrative operations.
+- Secure application status tracking.
+
+## Application Modules
+
+1. Administrator Authentication
+2. Employee Authentication
+3. Admin Dashboard
+4. Employee Dashboard
+5. Public Admission Form
+6. Application Tracking
+7. Student Management
+8. Employee Management
+9. Document Management
+10. Reports and Analytics
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_REPOSITORY_URL
+```
+
+Navigate to the project:
+
+```bash
+cd school-admission-system
+```
+
+Install dependencies:
+
 ```bash
 npm install
 ```
 
-### 2. Configure Supabase Database, RLS & Storage
-In your Supabase project **SQL Editor**, run the migration files in order:
-1. `supabase/migrations/001_schema.sql`
-2. `supabase/migrations/002_rls_policies.sql`
-3. `supabase/migrations/003_storage.sql`
-4. `supabase/migrations/004_seed.sql`
+Start the development server:
 
-### 3. Create Your First Super Administrator
-1. Go to **Supabase Dashboard → Authentication → Users → Add User** and create your admin email + password (check **Auto Confirm User**).
-2. Copy the created user's UUID and run this in **SQL Editor**:
-   ```sql
-   INSERT INTO public.profiles (id, role, is_super_admin, full_name, email, is_active)
-   VALUES (
-     '<ADMIN_USER_UUID>',
-     'admin',
-     true,
-     'Principal Admin',
-     'admin@school.edu',
-     true
-   );
-   ```
+```bash
+npm run dev
+```
 
+## Project Structure
+
+```text
+school-admission-system/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── layouts/
+│   ├── services/
+│   ├── hooks/
+│   └── utils/
+├── supabase/
+│   ├── migrations/
+│   └── functions/
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## Project Goal
+
+To make the school admission process simpler, faster, more transparent, and secure by reducing manual work and providing a centralized digital admission management platform.
+
+## License
+
+This project is available for educational and development purposes.
+
+---
+
+**School Admission Management System**  
+*Simplifying Admissions Through Technology.*
