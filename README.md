@@ -49,27 +49,3 @@ In your Supabase project **SQL Editor**, run the migration files in order:
    );
    ```
 
-### 4. Deploy Edge Functions
-```bash
-npx supabase login
-npx supabase link --project-ref <your-project-ref>
-npx supabase functions deploy admin-users
-npx supabase functions deploy employee-login
-npx supabase functions deploy public-upload-document
-```
-
-### 5. Configure Environment Variables
-Copy `.env.example` to `.env.local` and add your Supabase Project URL and Anon/Publishable Key:
-```env
-VITE_SUPABASE_URL=https://your-project-ref.supabase.co
-VITE_SUPABASE_ANON_KEY=your-supabase-anon-or-publishable-key
-```
-
-### 6. Run Locally & Test
-```bash
-npm run dev
-npm test
-npm run build
-```
-
-To verify database-level RLS isolation for all three roles, run `supabase/tests/rls_verification.sql` inside the Supabase SQL Editor (wrapped in `BEGIN ... ROLLBACK` so it leaves no test data behind).
